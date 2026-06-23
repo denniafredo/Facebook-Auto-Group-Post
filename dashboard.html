@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facebook Group Poster</title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">FGP</div>
+        <div>
+          <strong>Facebook Group Poster</strong>
+          <span>Local, transparent, human-in-the-loop</span>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">Idle</div>
+    </header>
+
+    <main class="layout">
+      <section class="card editor">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Campaign</p>
+            <h1>Siapkan antrean posting</h1>
+          </div>
+          <button class="secondary" id="saveCampaign" type="button">Simpan draft</button>
+        </div>
+
+        <label for="campaignName">Nama campaign</label>
+        <input id="campaignName" type="text" maxlength="80" placeholder="Contoh: Promo akhir pekan">
+
+        <label for="groupUrls">URL grup Facebook</label>
+        <div class="search-groups">
+          <input id="groupKeyword" type="search" maxlength="120"
+            placeholder="Kata kunci, contoh: jual beli semarang">
+          <select id="groupSearchLimit" aria-label="Jumlah hasil grup">
+            <option value="10">10 grup</option>
+            <option value="20" selected>20 grup</option>
+            <option value="30">30 grup</option>
+            <option value="50">50 grup</option>
+            <option value="100">100 grup</option>
+          </select>
+          <button class="secondary" id="searchGroups" type="button">Cari & simpan</button>
+        </div>
+        <p class="search-hint">
+          Facebook akan dibuka pada tab baru dan di-scroll otomatis hingga jumlah yang dipilih.
+          Periksa keanggotaan dan izin posting sebelum memulai.
+        </p>
+        <textarea id="groupUrls" rows="8" spellcheck="false"
+          placeholder="Satu URL per baris:&#10;https://www.facebook.com/groups/nama-grup"></textarea>
+        <div class="field-meta">
+          <span id="groupCount">0 URL valid</span>
+          <button class="text-button" id="normalizeUrls" type="button">Rapikan URL</button>
+        </div>
+
+        <label for="message">Isi posting</label>
+        <textarea id="message" rows="10" maxlength="10000"
+          placeholder="Tulis konten yang ingin disiapkan pada composer Facebook..."></textarea>
+        <div class="field-meta">
+          <span id="characterCount">0 karakter</span>
+          <span>Periksa kembali sebelum menekan Post</span>
+        </div>
+
+        <label for="postImages">Gambar posting</label>
+        <input id="postImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <div class="field-meta">
+          <span id="imageCount">Belum ada gambar</span>
+          <span>Maksimal 4 gambar, total 6 MB</span>
+        </div>
+        <div id="imagePreview" class="image-preview"></div>
+
+        <div class="settings-grid">
+          <div>
+            <label for="delaySeconds">Jeda setelah konfirmasi</label>
+            <div class="number-field">
+              <input id="delaySeconds" type="number" min="5" max="86400" value="60">
+              <span>detik</span>
+            </div>
+          </div>
+          <div>
+            <label for="startIndex">Mulai dari urutan</label>
+            <div class="number-field">
+              <input id="startIndex" type="number" min="1" value="1">
+              <span>grup</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          Extension ini tidak menekan tombol <b>Post</b>. Setelah composer terisi, kamu tetap
+          memeriksa dan memublikasikannya sendiri, lalu klik <b>Sudah diposting, lanjut</b>.
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="startQueue" type="button">Mulai antrean</button>
+          <button class="danger" id="stopQueue" type="button">Hentikan</button>
+        </div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card progress-card">
+          <p class="eyebrow">Progress</p>
+          <div class="progress-number"><span id="currentIndex">0</span>/<span id="totalGroups">0</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <p id="currentGroup" class="current-group">Belum ada antrean aktif.</p>
+          <p id="queueMessage" class="muted"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-heading compact">
+            <div>
+              <p class="eyebrow">Draft lokal</p>
+              <h2>Campaign tersimpan</h2>
+            </div>
+            <button class="text-button" id="newCampaign" type="button">Baru</button>
+          </div>
+          <div id="campaignList" class="campaign-list"></div>
+        </section>
+
+        <section class="card small-card">
+          <h2>Catatan keamanan</h2>
+          <ul>
+            <li>Gunakan akun testing terlebih dahulu.</li>
+            <li>Jangan posting konten identik secara massal.</li>
+            <li>Berhenti jika Facebook memberi checkpoint atau pembatasan.</li>
+            <li>Semua draft tersimpan di penyimpanan lokal Chrome.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

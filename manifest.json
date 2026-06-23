@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Group Poster",
+  "version": "0.1.0",
+  "description": "A transparent, human-in-the-loop assistant for preparing posts in Facebook groups.",
+  "minimum_chrome_version": "109",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Facebook Group Poster"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
